@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>#153 Real-Time Chat App — Advanced</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="4" y="8" width="30" height="22" rx="6" fill="#0f766e"/>
+        <path d="M12 30 L12 40 L24 30 Z" fill="#0f766e"/>
+        <circle cx="14" cy="19" r="2.6" fill="#ccfbf1"/>
+        <circle cx="21" cy="19" r="2.6" fill="#5eead4"/>
+        <circle cx="28" cy="19" r="2.6" fill="#2dd4bf"/>
+        <rect x="24" y="20" width="20" height="16" rx="5" fill="#134e4a"/>
+        <path d="M38 36 L38 43 L30 36 Z" fill="#134e4a"/>
+        <rect x="29" y="26" width="10" height="2.6" rx="1.3" fill="#99f6e4"/>
+      </svg>
+      <div>
+        <h1>Real-Time Chat</h1>
+        <p class="sub">#153 · Advanced</p>
+      </div>
+    </div>
+
+    <div class="me-box">
+      <label for="usernameInput">Your name</label>
+      <div class="row">
+        <input id="usernameInput" type="text" maxlength="24" placeholder="e.g. Toufiq" autocomplete="off">
+        <button id="saveNameBtn" type="button">Save</button>
+      </div>
+      <p class="hint" id="meHint">You are chatting as <strong id="meName">Guest</strong></p>
+    </div>
+
+    <div class="section-head">
+      <h2>Rooms</h2>
+      <button id="newRoomBtn" type="button" class="ghost-btn">+ New</button>
+    </div>
+    <div id="newRoomBox" class="new-room hidden">
+      <input id="newRoomInput" type="text" maxlength="30" placeholder="Room name" autocomplete="off">
+      <button id="createRoomBtn" type="button">Create</button>
+    </div>
+    <ul id="roomList" class="room-list"></ul>
+
+    <div class="section-head"><h2>Online</h2><span class="badge" id="onlineCount">0</span></div>
+    <ul id="userList" class="user-list"></ul>
+
+    <p class="sim-note">Simulation: peers are local bots, there is no server. Messages are saved only in this browser.</p>
+  </aside>
+
+  <main class="chat">
+    <header class="chat-head">
+      <button id="menuBtn" type="button" class="ghost-btn menu-btn" aria-label="Toggle rooms">Rooms</button>
+      <div class="chat-title">
+        <h2 id="roomTitle"># general</h2>
+        <p id="roomMeta">0 messages</p>
+      </div>
+      <div class="search-box">
+        <input id="searchInput" type="search" placeholder="Search messages in this room" autocomplete="off">
+        <span id="searchMeta" class="search-meta"></span>
+      </div>
+    </header>
+
+    <div id="messageList" class="message-list" aria-live="polite"></div>
+    <div id="typingBar" class="typing-bar hidden"><span class="dots"><i></i><i></i><i></i></span><span id="typingText"></span></div>
+
+    <div id="replyBar" class="reply-bar hidden">
+      <span id="replyText"></span>
+      <button id="cancelReplyBtn" type="button" class="ghost-btn">Cancel</button>
+    </div>
+
+    <form id="composer" class="composer" autocomplete="off">
+      <textarea id="messageInput" rows="1" maxlength="1000" placeholder="Type a message… Enter to send, Shift+Enter for new line"></textarea>
+      <button id="sendBtn" type="submit">Send</button>
+    </form>
+    <p id="composerError" class="error" role="alert"></p>
+
+    <footer class="footer">Built by MITHAIGHAR TOUFIQ</footer>
+  </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
